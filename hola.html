@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablas de Multiplicar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        table {
+            margin: 10px auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px 12px;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tablas de Multiplicar</h1>
+    <div id="tablas"></div>
+
+    <script>
+        const tablasDiv = document.getElementById('tablas');
+
+        for (let i = 1; i <= 10; i++) {
+            const table = document.createElement('table');
+            const caption = document.createElement('caption');
+            caption.textContent = `Tabla del ${i}`;
+            table.appendChild(caption);
+
+            for (let j = 1; j <= 10; j++) {
+                const row = document.createElement('tr');
+                const data1 = document.createElement('td');
+                const data2 = document.createElement('td');
+                const data3 = document.createElement('td');
+
+                data1.textContent = i;
+                data2.textContent = 'x';
+                data3.textContent = `${j} = ${i * j}`;
+
+                row.appendChild(data1);
+                row.appendChild(data2);
+                row.appendChild(data3);
+                table.appendChild(row);
+            }
+
+            tablasDiv.appendChild(table);
+        }
+    </script>
+</body>
+</html>
